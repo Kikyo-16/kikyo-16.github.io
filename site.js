@@ -161,7 +161,8 @@
       const X1 = 12, X2 = 30, Y = i => 3 + i * 3;
       const lerp = (x0, y0, x1, y1, u, cl) => L(c, x0, y0, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, cl);
       [12, 20, 28].forEach(y => { R(c, 3, y, 2, 2, PAL.soft); R(c, 40, y, 2, 2, PAL.soft); });   // decoder outputs (SAE-1 mirrored)
-      for (let i = 0; i < 12; i += 3) { L(c, 5, 20, X1 - 1, Y(i) + 1, MID); L(c, 39, 20, X2 + 2, Y(i) + 1, MID); }
+      const hideR = t < 12 && f >= 0.5, hideL = hideR && f >= 0.85;   // a highlighted decoder vector replaces that side's background fan
+      for (let i = 0; i < 12; i += 3) { if (!hideL) L(c, 5, 20, X1 - 1, Y(i) + 1, MID); if (!hideR) L(c, 39, 20, X2 + 2, Y(i) + 1, MID); }
       const seen = new Set(); for (let k = 0; k <= Math.min(step, 11); k++) seen.add(P(k));
       for (let i = 0; i < 12; i++) { R(c, X1, Y(i), 2, 2, seen.has(i) ? col : MID); R(c, X2, Y(i), 2, 2, MID); }
       const prev = t < 12 ? step - 1 : 11, fresh = (t < 12 ? f : t - 12) < 0.5;   // while a line grows, only the line just before it stays
@@ -175,10 +176,16 @@
         const a = P(step), n = P(step + 1);
         R(c, X1 - 1, Y(a) - 1, 4, 4, PAL.text); R(c, X1, Y(a), 2, 2, col);
         if (f < 0.5) lerp(X1 + 2, Y(a) + 1, X2 - 1, Y(a) + 1, f * 2, PAL.pink);                 // step 1: same index in SAE-2
-        else {
+        else {                                                                                   // step 2: closest decoder vector in SAE-1
+          const u = (f - 0.5) * 2, OUT = [12, 20, 28];
           L(c, X1 + 2, Y(a) + 1, X2 - 1, Y(a) + 1, PAL.soft);
+          for (const y of OUT) { L(c, X2 + 2, Y(a) + 1, 39, y + 1, PAL.sky); R(c, 40, y, 2, 2, PAL.sky); }   // decoder vector of v_i^2
+          if (u >= 0.7) {                                                                        // most similar decoder vector: v_j^1
+            for (const y of OUT) { L(c, X1 - 1, Y(n) + 1, 5, y + 1, PAL.sky); R(c, 3, y, 2, 2, PAL.sky); }
+            R(c, X1 - 1, Y(n) - 1, 4, 4, PAL.sky); R(c, X1, Y(n), 2, 2, col);
+          }
           R(c, X2 - 1, Y(a) - 1, 4, 4, PAL.pink); R(c, X2, Y(a), 2, 2, PAL.ink);
-          lerp(X2 - 1, Y(a) + 1, X1 + 2, Y(n) + 1, (f - 0.5) * 2, PAL.sky);                      // step 2: closest decoder vector in SAE-1
+          lerp(X2 - 1, Y(a) + 1, X1 + 2, Y(n) + 1, Math.min(1, u / 0.7), PAL.sky);
         }
       }
       R(c, 45, 2, 1, 36, MID);
