@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research · Liwei Lin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Liwei Lin: Ph.D. candidate at New York University (Music X Lab), working on music AI, interpretability, and generative models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hud pixel">
+  <div class="wrap">
+    <a class="p1" href="index.html">LIWEI LIN</a>
+    <nav aria-label="Pages">
+      <a href="research.html" aria-current="page">RESEARCH</a>
+      <a href="publications.html">PUBLICATIONS</a>
+      <a href="Liwei_Lin_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <!-- ===== SELECTED PROJECTS ===== -->
+
+  <!-- ===== MECHANISTIC INTERPRETABILITY ===== -->
+  <section class="world" id="interp">
+    <h2 class="title">MECHANISTIC <span>INTERPRETABILITY</span></h2>
+    <div class="levels">
+
+      <article class="box level">
+        <canvas class="preview" data-anim="sae" width="96" height="40" role="img" aria-label="Animation: a feature in one SAE decoder is traced to the same index in a pitch-shifted SAE, then to its closest feature back in the first; repeating this recovers a 12-step ring orbit, with the pitch name of each new node (C, C#, D, ...) shown as it appears"></canvas>
+        <h3>Multi-SAE Alignment</h3>
+        <div class="au"><b>Liwei Lin</b>, Gus Xia</div>
+        <p>Discovers concepts without labels from representations of music audio foundation models: aligning SAEs
+          across pitch-shifted views turns isolated features into transposition orbits, recovering musical concept structures.</p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2610.01864">NEURIPS 2026 PAPER</a>
+          <a href="https://github.com/Kikyo-16/sae-alignment">CODE</a>
+          <a href="https://kikyo-16.github.io/sae-alignment-demo-page/">DEMO</a>
+          <a href="posters/multi-sae-alignment-neurips2026-poster.pdf" target="_blank" rel="noopener">POSTER</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTROLLABLE MUSIC GENERATION ===== -->
+  <section class="world" id="generation">
+    <h2 class="title">CONTROLLABLE <span>MUSIC GENERATION</span></h2>
+    <div class="levels">
+
+      <article class="box level">
+        <canvas class="preview" data-anim="coco" width="96" height="40" role="img" aria-label="Animation: chord, piano-roll and drum control lanes slide right into an adapter that feeds a model block that outputs an audio waveform"></canvas>
+        <h3>Coco-Mulla</h3>
+        <div class="au"><b>Liwei Lin</b>, Gus Xia, Junyan Jiang, Yixiao Zhang</div>
+        <p>The first content-based control model for music generation: a joint symbolic–acoustic embedding lets chords,
+          piano rolls, and drum audio steer MusicGen in any combination, via parameter-efficient fine-tuning.</p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2310.17162">ISMIR 2024 PAPER</a>
+          <a href="https://github.com/Kikyo-16/coco-mulla-repo">CODE</a>
+          <a href="https://kikyo-16.github.io/coco-mulla/">DEMO</a>
+          <a href="https://drive.google.com/file/d/1g1WMrdURcqIJpRyjJrpz4kpifCg57BZl/view" target="_blank" rel="noopener">POSTER</a>
+        </div>
+      </article>
+
+      <article class="box level">
+        <canvas class="preview" data-anim="airgen" width="96" height="40" role="img" aria-label="Animation: a gap in an audio waveform is filled in step by step, guided by drum and chord control lanes"></canvas>
+        <h3>AIRGen</h3>
+        <div class="au"><b>Liwei Lin</b>, Gus Xia, Yixiao Zhang, Junyan Jiang</div>
+        <p>Conditions generation on audio itself through frame-level controls (drum tracks, chord progressions, piano
+          covers), enabling arrangement and long-gap inpainting with an autoregressive music language model.</p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2402.09508">IJCAI 2024 PAPER</a>
+          <a href="https://github.com/Kikyo-16/airgen">CODE</a>
+          <a href="https://kikyo-16.github.io/AIR/">DEMO</a>
+        </div>
+      </article>
+
+      <article class="box level">
+        <canvas class="preview" data-anim="funcalign" width="96" height="40" role="img" aria-label="Animation: a playhead sweeps a melody piano roll while matching chord blocks are generated below it"></canvas>
+        <h3>Function Alignment</h3>
+        <div class="au">Junyan Jiang, Daniel Chin, <b>Liwei Lin</b>, Xuanjie Liu, Gus Xia</div>
+        <p>Links pretrained language models through a lightweight adapter, so one musical part conditions another
+          (chords, melody, drums).</p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2506.15548">ISMIR 2025 PAPER</a>
+          <a href="https://github.com/music-x-lab/midi-function-alignment">CODE</a>
+          <a href="https://music-x-lab.github.io/midi-function-alignment-demo/">DEMO</a>
+          <a href="https://drive.google.com/file/d/1PbX6-1rwIXA4D4ZhTtmN1mh7AgbTNF_1/view" target="_blank" rel="noopener">POSTER</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== SOURCE SEPARATION ===== -->
+  <section class="world" id="separation">
+    <h2 class="title">SOURCE <span>SEPARATION</span></h2>
+    <div class="levels">
+
+      <article class="box level">
+        <canvas class="preview" data-anim="unified" width="96" height="40" role="img" aria-label="Animation: a red-and-green mixture and a violin query example enter an encoder; the middle splits into a symbolic piano roll for pitch and a separate timbre vector; a decoder recombines them into the separated red violin source"></canvas>
+        <h3>Unified Model</h3>
+        <div class="au"><b>Liwei Lin</b>, Qiuqiang Kong, Junyan Jiang, Gus Xia</div>
+        <p>Separates, transcribes, and synthesizes music in one model through pitch–timbre disentanglement.</p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2108.03456">ISMIR 2021 PAPER</a>
+          <a href="https://github.com/Kikyo-16/A-unified-model-for-zero-shot-musical-source-separation-transcription-and-synthesis">CODE</a>
+          <a href="https://kikyo-16.github.io/demo-page-of-a-unified-model-for-separation-transcriptiion-synthesis/">DEMO</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Liwei Lin · <a href="mailto:liwei.lin@nyu.edu">liwei.lin@nyu.edu</a></p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
