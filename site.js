@@ -164,10 +164,9 @@
       for (let i = 0; i < 12; i += 3) { L(c, 5, 20, X1 - 1, Y(i) + 1, MID); L(c, 39, 20, X2 + 2, Y(i) + 1, MID); }
       const seen = new Set(); for (let k = 0; k <= Math.min(step, 11); k++) seen.add(P(k));
       for (let i = 0; i < 12; i++) { R(c, X1, Y(i), 2, 2, seen.has(i) ? col : MID); R(c, X2, Y(i), 2, 2, MID); }
-      const prev = t < 12 ? step - 1 : 11, fresh = (t < 12 ? f : t - 12) < 0.5;   // keep the previous step's lines so the walk never blinks
-      if (prev >= 0) {
+      const prev = t < 12 ? step - 1 : 11, fresh = (t < 12 ? f : t - 12) < 0.5;   // while a line grows, only the line just before it stays
+      if (prev >= 0 && (fresh || t >= 12)) {
         const pa = P(prev), pn = P(prev + 1);
-        L(c, X1 + 2, Y(pa) + 1, X2 - 1, Y(pa) + 1, PAL.soft);
         L(c, X2 - 1, Y(pa) + 1, X1 + 2, Y(pn) + 1, fresh ? PAL.sky : PAL.soft);
         if (fresh) { R(c, X2 - 1, Y(pa) - 1, 4, 4, PAL.pink); R(c, X2, Y(pa), 2, 2, PAL.ink); }
       }
