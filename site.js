@@ -151,9 +151,9 @@
       R(c, Math.round(ph), 2, 1, 36, PAL.soft);
       for (let y = 17; y < 23; y += 2) R(c, Math.round(ph) - 1, y, 3, 1, PAL.yellow);
     },
-    sae(c, b) {                                       // orbit recovery without data (poster panel), 30-beat loop
+    sae(c, b) {                                       // orbit recovery without data (poster panel), 45-beat loop
       bg(c);
-      b = b / 2;                                       // half speed: one orbit step every two beats
+      b = b / 3;                                       // slow: one orbit step every three beats
       const CYC = 15, t = mod(b, CYC), cyc = Math.floor(b / CYC);
       const col = PAL.pink, MID = '#6a62b4';                         // MID: brighter than PAL.dim so structure stays visible
       const step = Math.min(12, Math.floor(t)), f = t - Math.floor(t);
