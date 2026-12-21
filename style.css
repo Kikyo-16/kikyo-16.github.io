@@ -87,7 +87,7 @@ h2.title::after { content: ""; flex: 1; height: 4px; background: repeating-linea
 
 /* ---------- research thoughts: chalk writing straight on the page ---------- */
 .post { padding: 0 0 8px; }
-.notes-extra { margin-top: 64px; max-width: 83.4%; }   /* last note sits under the writing, same width as the left notes */
+.notes-extra { margin-top: 160px; max-width: 83.4%; }   /* last note sits under the writing, same width as the left notes */
 .post + .post { border-top: 2px dashed var(--line); margin-top: 40px; }
 .post .date { display: block; font-size: 10px; color: var(--muted); margin: 4px 0 16px; }
 .post-body { font-family: "Schoolbell", "Comic Sans MS", cursive; color: #ebe8e1; font-size: 22px; line-height: 1.55;
