@@ -60,25 +60,49 @@ h2.title::after { content: ""; flex: 1; height: 4px; background: repeating-linea
 .dialog p { margin: 0 0 .7em; }
 .dialog p:last-child { margin-bottom: 0; }
 
-/* ---------- research ---------- */
-.levels { display: grid; grid-template-columns: 1fr; gap: 20px; }
-.level { display: grid; grid-template-columns: 340px 1fr; grid-template-rows: auto auto 1fr auto;
-         column-gap: 26px; align-items: start; }
-.level > :not(.preview) { grid-column: 2; }
-.level > .preview { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
+/* ---------- research: project sticky notes (left) + thoughts blog (right) ---------- */
+.wrap.board { max-width: 1160px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 48px; align-items: start; }
 .preview { display: block; width: 100%; height: auto; aspect-ratio: 96 / 40; image-rendering: pixelated;
-           background: var(--ink); border: var(--px) solid var(--ink); box-shadow: 0 0 0 2px var(--line); margin-bottom: 14px; }
-.level h3 { font-family: "Press Start 2P", monospace; font-size: 12px; line-height: 1.5; margin: 0 0 8px; color: var(--text); }
-.level .au { color: var(--muted); font-size: 19px; margin: -2px 0 8px; }
-.level .au b { color: var(--accent); font-weight: normal; }
-.level p { margin: 0 0 12px; color: #d6d0fb; }
-.level .links { display: flex; gap: 8px; flex-wrap: wrap; }
-.level .links a { font-family: "Press Start 2P", monospace; font-size: 8px; padding: 6px 8px; background: var(--ink); color: var(--accent); }
-.level .links a:hover { background: var(--accent); color: var(--ink); text-decoration: none; }
+           background: var(--ink); border: var(--px) solid var(--ink); margin-bottom: 12px; }
 
-/* research areas */
-.world { scroll-margin-top: 70px; }
+.notes { display: grid; gap: 30px; padding: 6px 6px 0 2px; }
+.note { --paper: #ffe27a; position: relative; color: var(--ink); background: var(--paper); padding: 26px 18px 18px;
+        box-shadow: 6px 6px 0 0 var(--ink); transform: rotate(-1.2deg); transition: transform .12s steps(2); }
+.note:nth-child(even) { transform: rotate(1deg); }
+.note:hover, .note:focus-within { transform: rotate(0) translateY(-3px); }
+.note::before { content: ""; position: absolute; top: 0; left: 50%; width: 72px; height: 14px; margin-left: -36px;   /* tape */
+                background: rgba(255,255,255,.55); box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
+.note.c-yellow { --paper: #ffe27a; } .note.c-mint { --paper: #9ff5d6; } .note.c-pink { --paper: #ffb0c6; }
+.note.c-sky { --paper: #ade0ff; }   .note.c-lilac { --paper: #cfc6ff; }
+.note h3 { font-family: "Press Start 2P", monospace; font-size: 12px; line-height: 1.5; margin: 0 0 6px; }
+.note .au { font-size: 19px; margin: 0 0 8px; color: #3a3452; }
+.note .au b { font-weight: normal; color: #6a1fe0; text-shadow: .5px 0 0 #6a1fe0;
+               text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }   /* my name: deep violet, reads on every paper colour */
+.note .kw { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; padding: 0; }
+.note .kw li { font-size: 17px; line-height: 1; padding: 3px 6px 4px; border: 2px solid var(--ink); background: #fff; box-shadow: 2px 2px 0 0 var(--ink); }
+.note .about { margin: 0 0 12px; font-size: 20px; line-height: 1.2; }
+.note .links { display: flex; gap: 6px; flex-wrap: wrap; }
+.note .links a { font-family: "Press Start 2P", monospace; font-size: 8px; padding: 6px 8px; background: var(--ink); color: var(--paper); }
+.note .links a:hover { background: var(--panel); color: var(--accent2); }
+
+/* ---------- research thoughts: chalk writing straight on the page ---------- */
+.post { padding: 0 0 8px; }
+.notes-extra { margin-top: 64px; max-width: 83.4%; }   /* last note sits under the writing, same width as the left notes */
+.post + .post { border-top: 2px dashed var(--line); margin-top: 40px; }
+.post .date { display: block; font-size: 10px; color: var(--muted); margin: 4px 0 16px; }
+.post-body { font-family: "Schoolbell", "Comic Sans MS", cursive; color: #ebe8e1; font-size: 22px; line-height: 1.55;
+             text-shadow: 0 0 2px rgba(255,255,255,.3); }
+.post-body p { margin: 0 0 1em; }
+.post-body .rq { font-style: normal; color: #fbfaf6; text-decoration: underline; text-decoration-style: wavy;
+                 text-decoration-color: rgba(255,255,255,.55); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 h2.title { flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .wrap.board { grid-template-columns: minmax(0, 1fr); }
+  .thoughts-col { display: contents; }               /* on narrow screens: writing first, then every note in order */
+  .thoughts-col .post { order: -1; padding-top: 48px; }
+  .notes-col { order: 0; }
+  .notes-extra { order: 1; max-width: none; margin-top: 30px; }
+}
 
 /* ---------- publications ---------- */
 .scores { width: 100%; border-collapse: collapse; }
@@ -100,9 +124,6 @@ footer p { color: var(--muted); font-size: 19px; }
   .hud nav { margin-left: 0; width: 100%; order: 3; }
   .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .hero h1 { font-size: 24px; }
-  .level { grid-template-columns: 1fr; grid-template-rows: none; }
-  .level > :not(.preview), .level > .preview { grid-column: 1; grid-row: auto; }
-  .level > .preview { margin-bottom: 14px; }
   .scores .yr { display: block; padding-bottom: 0; }
   .scores td { display: block; border-bottom: none; padding: 4px 6px; }
   .scores tr { display: block; border-bottom: 2px dashed var(--line); padding: 6px 0; }
